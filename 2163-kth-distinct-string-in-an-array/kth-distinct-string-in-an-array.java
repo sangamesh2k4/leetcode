@@ -1,12 +1,11 @@
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-        int count=0;
-        int n=arr.length;
         Map<String,Integer> map=new HashMap<>();
-        for(int i=0;i<n;i++) map.put(arr[i],map.getOrDefault(arr[i],0)+1);
-        for(int i=0;i<n;i++){
-            if(map.getOrDefault(arr[i],0)<2) count++;
-            if(count==k) return arr[i];
+        for( String s : arr) map.put(s,map.getOrDefault(s,0)+1);
+        int count=0;
+        for( String s : arr) {
+            if(map.getOrDefault(s,0)<2) count++;
+            if(count==k) return s;
         }
         return "";
     }
